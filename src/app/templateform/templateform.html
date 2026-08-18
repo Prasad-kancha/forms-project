@@ -1,0 +1,208 @@
+<!-- <form #userForm="ngForm">
+    <input type="text" name="username" [(ngModel)]="username" required>
+    <button [disabled]="userForm.invalid">submit</button>
+</form> -->
+
+<!-- <h2>Student Registration Form</h2>
+
+<form #studentForm="ngForm" (ngSubmit)="onSubmit()">
+  <label for="name">Student Name: </label>
+  <input type="text" name="studentName" [(ngModel)]="studentName" required #name="ngModel"  />
+
+  @if(name.invalid && name.touched){
+    <p>Student name is required</p>
+  }
+
+  <br /><br />
+
+  <label for="email">Email: </label>
+  <input type="email" name="email" [(ngModel)]="email" required email #emailControl="ngModel"/>
+
+  @if(emailControl.invalid && emailControl.touched){
+    <p>Please enter a valid email</p>
+  }
+  
+  <br /><br />
+
+  <label for="course">Course: </label>
+  <select name="course" [(ngModel)]="course" required #course="ngModel">
+    <option value="">Select course</option>
+    <option value="java">Java</option>
+    <option value="Python">Python</option>
+    <option value="Angular">Angular</option>
+  </select>
+  @if(course.invalid && course.touched){
+    <p>please select a course</p>
+  }
+  
+  <br><br>
+
+  <button type="submit" [disabled]="studentForm.invalid">Register</button>
+</form>
+
+<p>Valid: {{ name.valid }}</p>
+
+<p>Invalid: {{ name.invalid }}</p>
+
+<p>Touched: {{ name.touched }}</p>
+
+<p>Untouched: {{ name.untouched }}</p>
+
+<p>Dirty: {{ name.dirty }}</p>
+
+<p>Pristine: {{ name.pristine }}</p> -->
+
+<!-- <div class="login-container">
+  <h2>Login</h2>
+
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label>Email</label><br>
+
+      <input type="text" name="email" [(ngModel)]="email" required email #emailControl="ngModel" /> <br> <br>
+
+      @if (emailControl.invalid && emailControl.touched) {
+        @if (emailControl.errors?.['required']) {
+          <p>Email is required</p>
+        }
+        @if (emailControl.errors?.['email']) {
+          <p>Please enter a valid email</p>
+        }
+      }
+    </div>
+    <div>
+      <label>Password</label><br>
+
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        minlength="6"
+        #passwordControl="ngModel"
+      /> <br> <br>
+      @if (passwordControl.invalid && passwordControl.touched) {
+        @if (passwordControl.errors?.['required']) {
+          <p>Password is required</p>
+        }
+        @if (passwordControl.errors?.['minlength']) {
+          <p>Password must contain at least 6 characters</p>
+        }
+      }
+    </div>
+    <button type="submit" [disabled]="loginForm.invalid">Login</button><br><br>
+    <button type="button" (click)="resetForm(loginForm)">Reset</button>
+  </form> -->
+
+<h2>Employee Registration</h2>
+
+<form #employeeForm="ngForm" (ngSubmit)="onSubmit()">
+
+  <div ngModelGroup="personal" #personalGroup="ngModelGroup">
+
+    <h3>Personal information</h3>
+    <!-- Name -->
+    <div>
+      <label>Employee Name</label>
+
+      <input type="text" name="name" [(ngModel)]="name" required #nameControl="ngModel" />
+
+      @if (nameControl.invalid && nameControl.touched) {
+        <p>Employee name is required</p>
+      }
+    </div>
+
+    <!-- Email -->
+
+    <div>
+      <label>Email</label>
+
+      <input type="email" name="email" [(ngModel)]="email" required email #emailControl="ngModel" />
+
+      @if (emailControl.invalid && emailControl.touched) {
+        <p>Please enter a valid email</p>
+      }
+    </div>
+    <!-- Phone -->
+
+    <div>
+      <label>Phone</label>
+      <input type="tel" name="phone" [(ngModel)]="phone" required #phoneControl="ngModel" />
+      @if (phoneControl.invalid && phoneControl.touched) {
+        <p>phone number is required</p>
+      }
+    </div>
+    <!-- Gender -->
+
+    <div>
+      <label>Gender</label><br />
+      <label>
+        <input type="radio" name="gender" [(ngModel)]="gender" value="Male" required />Male
+      </label>
+      <label> <input type="radio" name="gender" [(ngModel)]="gender" value="Female" />Female</label>
+    </div>
+    
+  </div>
+
+  <div ngModelGroup="job">
+    <h3>Job Information</h3>
+    <!-- Department -->
+
+    <div>
+      <label>Department</label>
+      <select name="department" [(ngModel)]="department" required #departmentControl="ngModel">
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Marketing">Marketing</option>
+      </select>
+      @if (departmentControl.invalid && departmentControl.touched) {
+        <p>please select a department</p>
+      }
+    </div>
+    <!-- Experience -->
+
+    <div>
+      <label>Experience</label>
+      <input
+        type="number"
+        name="experience"
+        [(ngModel)]="experience"
+        required
+        min="0"
+        #experienceControl="ngModel"
+      />
+      @if (experienceControl.invalid && experienceControl.touched) {
+        <p>please enter your experience</p>
+      }
+    </div>
+    <!-- Joining Date -->
+    <div>
+      <label> Joining Date </label>
+      <input type="date" name="joingDate" [(ngModel)]="joiningDate" required />
+    </div>
+  </div>
+
+  <div ngModelGroup="other">
+    <h3>Ohter information</h3>
+
+    <!-- Address -->
+    <div>
+      <label> Address</label>
+      <textarea name="address" [(ngModel)]="address" required rows="4"></textarea>
+    </div>
+
+    <!-- Terms -->
+    <div>
+      <label>
+        <input type="checkbox" name="termsAccepted" [(ngModel)]="termsAccepted" required />
+        Iagree to the terms and conditions
+      </label>
+    </div>
+    <br />
+  </div>
+
+  <!-- Submit -->
+
+  <button type="submit" [disabled]="employeeForm.invalid">Register Employee</button>
+</form>
